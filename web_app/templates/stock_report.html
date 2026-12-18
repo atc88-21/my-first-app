@@ -1,0 +1,22 @@
+{# ChatGPT drafted the price table. #}
+{% extends "layout.html" %}
+{% block content %}
+<h1>{{ symbol }} adjusted close</h1>
+<p class="lead">{{ usd(rows[0].adjusted_close) }} on {{ rows[0].timestamp.date() }}</p>
+<a href="{{ url_for('stocks.form') }}">Look up another stock</a>
+<div class="my-3">{{ chart_html | safe }}</div>
+<table class="table table-striped mt-3">
+  <caption>Daily adjusted closing prices from Alpha Vantage, newest first</caption>
+  <thead>
+    <tr><th scope="col">Trading day</th><th scope="col" class="text-end">Adjusted close (USD)</th></tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+    <tr>
+      <td>{{ row.timestamp.date() }}</td>
+      <td class="text-end">{{ usd(row.adjusted_close) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

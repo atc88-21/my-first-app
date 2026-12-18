@@ -1,0 +1,7 @@
+{# ChatGPT drafted the round results page. #}
+{% extends "layout.html" %}
+{% block content %}
+<h1>{{ winner }}</h1>
+<p>You chose <strong>{{ player }}</strong>. The computer chose <strong>{{ computer }}</strong>.</p>
+<a class="btn btn-primary" href="{{ url_for('rps.game') }}">Play again</a>
+{% endblock %}

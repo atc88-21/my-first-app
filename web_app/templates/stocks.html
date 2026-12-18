@@ -1,0 +1,11 @@
+{# ChatGPT drafted the ticker form. #}
+{% extends "layout.html" %}
+{% block content %}
+<h1>Stock dashboard</h1>
+<form method="post" action="{{ url_for('stocks.report') }}" style="max-width:26rem">
+  <label for="symbol" class="form-label">US stock ticker</label>
+  <input type="text" class="form-control mb-3" name="symbol" id="symbol"
+         maxlength="15" placeholder="IBM" required>
+  <button class="btn btn-primary" type="submit">Get prices</button>
+</form>
+{% endblock %}

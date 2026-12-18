@@ -1,1 +1,7 @@
 pytest
+Flask
+gunicorn
+python-dotenv
+requests
+pandas
+plotly

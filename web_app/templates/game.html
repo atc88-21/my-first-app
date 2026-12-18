@@ -1,0 +1,15 @@
+{# ChatGPT drafted the form using the choices from the terminal game. #}
+{% extends "layout.html" %}
+{% block content %}
+<h1>Rock, Paper, Scissors</h1>
+<form method="post" action="{{ url_for('rps.results') }}" style="max-width:24rem">
+  <label class="form-label" for="choice">Your move</label>
+  <select class="form-select mb-3" id="choice" name="choice" required>
+    <option value="">Select a move</option>
+    {% for choice in choices %}
+      <option value="{{ choice }}">{{ choice.title() }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" class="btn btn-primary">Play</button>
+</form>
+{% endblock %}

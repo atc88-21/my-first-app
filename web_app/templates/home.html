@@ -1,0 +1,7 @@
+{% extends "layout.html" %}
+{% block content %}
+<h1>My First App</h1>
+<p class="lead">Rock, Paper, Scissors and stock reports</p>
+<a class="btn btn-primary" href="{{ url_for('rps.game') }}">Play a round</a>
+<a class="btn btn-outline-primary" href="{{ url_for('stocks.form') }}">Stock dashboard</a>
+{% endblock %}
