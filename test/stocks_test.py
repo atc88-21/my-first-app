@@ -29,6 +29,16 @@ def test_stock_table(monkeypatch):
     assert "test-only" not in page.text
 
 
+def test_stock_chart(monkeypatch):
+    client = create_app().test_client()
+    prices = read_prices("timestamp,adjusted_close\n2026-12-15,105\n2026-12-14,100")
+    monkeypatch.setattr("web_app.routes.stock_routes.fetch_stocks_csv", lambda symbol: prices)
+    page = client.post("/stocks/report", data={"symbol": "IBM"})
+    assert page.status_code == 200
+    assert "Plotly.newPlot" in page.text
+    assert "<table" in page.text
+
+
 def test_invalid_symbol(monkeypatch):
     client = create_app().test_client()
     get = Mock()
