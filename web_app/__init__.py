@@ -4,6 +4,7 @@ import os
 from dotenv import load_dotenv
 from flask import Flask
 from web_app.routes.home_routes import home_routes
+from web_app.routes.rps_routes import rps_routes
 
 
 def create_app():
@@ -11,5 +12,5 @@ def create_app():
     app = Flask(__name__)
     app.config["SECRET_KEY"] = os.getenv("SECRET_KEY") or os.urandom(32)
     app.register_blueprint(home_routes)
-    # Register the RPS and stock blueprints here as you finish each one.
+    app.register_blueprint(rps_routes)
     return app
