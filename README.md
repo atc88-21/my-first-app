@@ -42,9 +42,14 @@ The tests cover the three ways to win, the three ways to lose and the three ties
 A fourth test checks that the computer picks a valid move.
 GitHub Actions runs the tests on pushes and pull requests. Results appear under Actions.
 
-## Sources
+## Sources and AI Assistance
 
-The game started as my Mod A Rock, Paper, Scissors project.
-I used the [course example](https://github.com/s2t2/my-first-app-fall-2026).
-ChatGPT helped move the game from Colab, separate the rules from the prompts,
-and draft the tests, GitHub Actions workflow and README.
+I adapted my original Rock, Paper, Scissors game from Mod A.
+
+I used ChatGPT to help convert my Google Colab code into a local
+Python file, refactor the game logic into functions, write automated
+tests, configure GitHub Actions, troubleshoot terminal errors and
+prepare this README.
+
+I also referenced the course example:
+https://github.com/s2t2/my-first-app-fall-2026
